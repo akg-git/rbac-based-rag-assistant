@@ -26,6 +26,7 @@ AUDIT_EVENT_FIELDS = (
     "request_id",
     "action",
     "resource",
+    "event_category",
     "authorization_decision",
     "result",
     "outcome_status",
@@ -33,6 +34,9 @@ AUDIT_EVENT_FIELDS = (
     "query_mode",
     "source_count",
 )
+
+EVENT_CATEGORIES = {"query", "administration", "document"}
+QUERY_MODES = {"sql", "rag"}
 
 
 def _utc_timestamp() -> str:
@@ -45,6 +49,7 @@ def create_audit_event(
     role: str,
     action: str,
     resource: str,
+    event_category: str | None = None,
     authorization_decision: str,
     result: str,
     outcome_status: str,
@@ -56,6 +61,21 @@ def create_audit_event(
     timestamp: str | None = None,
 ) -> dict[str, Any]:
     """Create a canonical, hash-integrity-protected RBAC audit event."""
+    normalized_query_mode = query_mode.casefold() if query_mode else None
+    if event_category is None:
+        event_category = (
+            "query" if normalized_query_mode in QUERY_MODES
+            else "document" if normalized_query_mode == "document"
+            else "administration"
+        )
+    normalized_category = event_category.casefold()
+    if normalized_category not in EVENT_CATEGORIES:
+        raise ValueError(f"Unsupported event_category: {event_category}")
+    if normalized_category == "query" and normalized_query_mode not in QUERY_MODES:
+        raise ValueError("Query events must use query_mode='sql' or 'rag'")
+    if normalized_category != "query":
+        normalized_query_mode = None
+
     normalized_decision = authorization_decision.casefold()
     if normalized_decision not in {"allowed", "denied"}:
         raise ValueError("authorization_decision must be 'allowed' or 'denied'")
@@ -78,11 +98,12 @@ def create_audit_event(
         "request_id": request_id or str(uuid.uuid4()),
         "action": action,
         "resource": resource,
+        "event_category": normalized_category,
         "authorization_decision": normalized_decision,
         "result": result.casefold(),
         "outcome_status": normalized_outcome,
         "correlation_id": correlation_id or str(uuid.uuid4()),
-        "query_mode": query_mode.casefold() if query_mode else None,
+        "query_mode": normalized_query_mode,
         "source_count": source_count if source_count is not None else None,
     }
 
@@ -132,6 +153,7 @@ def emit_audit_event(
     role: str,
     action: str,
     resource: str,
+    event_category: str | None = None,
     authorization_decision: str,
     result: str,
     outcome_status: str,
@@ -148,6 +170,7 @@ def emit_audit_event(
             role=role,
             action=action,
             resource=resource,
+            event_category=event_category,
             authorization_decision=authorization_decision,
             result=result,
             outcome_status=outcome_status,

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#6366f1"/>
+    <stop offset=".48" stop-color="#4338e8"/>
+    <stop offset="1" stop-color="#a855f7"/>
+  </linearGradient>
+  <linearGradient id="shine" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".28"/>
+    <stop offset=".55" stop-color="#ffffff" stop-opacity=".04"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+  <filter id="shadow" x="-25%" y="-25%" width="150%" height="160%">
+    <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#6366f1" flood-opacity=".28"/>
+  </filter>
+</defs>
+<g filter="url(#shadow)">
+  <rect x="8" y="8" width="240" height="240" rx="44" fill="url(#bg)"/>
+  <rect x="9.5" y="9.5" width="237" height="237" rx="42.5" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2"/>
+  <path d="M10 58 Q76 4 142 14 H204 Q245 18 246 62 V110 Q198 158 130 142 Q70 128 10 164Z" fill="url(#shine)"/>
+</g>
+<!-- layered documents -->
+<path d="M69 77 L147 58 Q158 56 162 67 L177 146 L88 169 Q77 172 74 160Z"
+      fill="#fff" fill-opacity=".20" stroke="#fff" stroke-opacity=".26" stroke-width="4" stroke-linejoin="round"/>
+<path d="M83 65 L161 47 Q172 45 176 56 L191 135 L102 158 Q91 161 88 149Z"
+      fill="none" stroke="#fff" stroke-opacity=".88" stroke-width="7" stroke-linejoin="round"/>
+<path d="M96 82 L168 65 Q178 63 182 74 L197 151 L113 173 Q102 176 99 164Z"
+      fill="url(#bg)" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>
+<g fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round">
+  <path d="M119 101 L157 92"/>
+  <path d="M116 119 L151 111"/>
+  <path d="M113 137 L146 129"/>
+</g>
+<!-- data lens -->
+<circle cx="174" cy="130" r="36" fill="url(#bg)" stroke="#fff" stroke-width="8"/>
+<g fill="#fff">
+  <rect x="157" y="137" width="8" height="14" rx="3"/>
+  <rect x="170" y="128" width="8" height="23" rx="3"/>
+  <rect x="183" y="117" width="8" height="34" rx="3"/>
+</g>
+<path d="M199 155 L222 179" stroke="#fff" stroke-width="12" stroke-linecap="round"/>
+</svg>
