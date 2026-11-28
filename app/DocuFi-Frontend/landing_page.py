@@ -3,13 +3,17 @@ from datetime import datetime
 import streamlit as st
 import requests
 from requests.auth import HTTPBasicAuth
+from pathlib import Path
+
+# Build the absolute path to the image
+PRIMARY_LOGO_PATH = "app/assets/images/docufi_primary_1024.png"
 
 # -----------------------
 # STREAMLIT PAGE CONFIG
 # -----------------------
 st.set_page_config(
     page_title="RAG Assistant",
-    page_icon="🤖",
+    page_icon=PRIMARY_LOGO_PATH,
     layout="wide",
     initial_sidebar_state="expanded"
 )
@@ -84,6 +88,7 @@ if not st.session_state.logged_in:
 # MAIN APPLICATION VIEW
 # ----------------------------------------------------
 if st.session_state.logged_in and st.session_state.page == "main":
+
     username = st.session_state.get("username", "User")
     role = st.session_state.get("role", "General")
     role_lower = role.lower() if role else "general"
@@ -96,12 +101,12 @@ if st.session_state.logged_in and st.session_state.page == "main":
     # SIDEBAR: Profile, Controls, & Quick Prompts
     # ------------------------------------------------
     with st.sidebar:
+        st.image(PRIMARY_LOGO_PATH, width=80)
         st.markdown(
             """
             <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 1rem;">
-                <span style="font-size: 2rem;">🤖</span>
                 <div>
-                    <h3 style="margin: 0; font-size: 1.15rem; font-weight: 700;">RAG Assistant</h3>
+                    <h2 style="margin: 0; font-size: 1.75rem; font-weight: 700;">RAG Assistant</h3>
                 </div>
             </div>
             """,
@@ -189,17 +194,26 @@ if st.session_state.logged_in and st.session_state.page == "main":
         )
 
         if st.button("🚪 Sign Out", key="logout_btn", use_container_width=True):
-            st.session_state.logged_in = False
-            st.session_state.auth = None
-            st.session_state.username = None
-            st.session_state.role = None
-            st.session_state.roles = []
-            st.session_state.messages = []
-            st.session_state.pending_prompt = None
-            st.session_state.page = "login"
+            
+            try:
+                # logout request to the server
+                requests.post(f"{API_URL}/logout", auth=HTTPBasicAuth(*st.session_state.auth), timeout=5)
+                
+                # clearing the session state
+                st.session_state.logged_in = False
+                st.session_state.auth = None
+                st.session_state.username = None
+                st.session_state.role = None
+                st.session_state.roles = []
+                st.session_state.messages = []
+                st.session_state.pending_prompt = None
+                st.session_state.page = "login"
+                
+                st.success("Logged out successfully!")
+                st.rerun()
 
-            st.success("Logged out successfully!")
-            st.rerun()
+            except Exception as e:
+                st.error(f"⚠️ Logout request failed: {e}")
 
     # ------------------------------------------------
     # MAIN WORKSPACE: Header & Tabs

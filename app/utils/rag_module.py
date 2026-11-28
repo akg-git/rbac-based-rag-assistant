@@ -21,9 +21,13 @@ from langchain_classic.retrievers.contextual_compression import ContextualCompre
 
 load_dotenv()
 
-os.environ["LANGCHAIN_TRACING_V2"] = "true"
-os.environ["LANGCHAIN_ENDPOINT"] = "https://api.smith.langchain.com"
-os.environ["LANGCHAIN_PROJECT"] = "RAG"
+# LangSmith tracing: enabled only when a valid API key is configured.
+if os.getenv("LANGCHAIN_API_KEY"):
+    os.environ["LANGCHAIN_TRACING_V2"] = "true"
+    os.environ["LANGCHAIN_ENDPOINT"] = "https://api.smith.langchain.com"
+    os.environ["LANGCHAIN_PROJECT"] = "RAG"
+else:
+    os.environ["LANGCHAIN_TRACING_V2"] = "false"
 
 logger = logging.getLogger(__name__)
 

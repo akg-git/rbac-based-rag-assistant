@@ -86,7 +86,6 @@ async def upload_docs(
     audit: AuditContext = Depends(get_audit_context),
 ):
     username = audit.username
-    role = audit.role
 
     try: 
         if not username:
@@ -104,8 +103,12 @@ async def upload_docs(
 
         sqlite_conn = get_sqlite_conn()
         sqlite_cur = sqlite_conn.cursor()
-        sqlite_cur.execute("SELECT 1 FROM roles WHERE role_name = ?", (role,))
-        if not sqlite_cur.fetchone():
+        
+        # check the existance of role in DB
+        sqlite_cur.execute("SELECT role_name FROM roles WHERE role_name = ? COLLATE NOCASE", (role,))
+        matched_role = sqlite_cur.fetchone()
+        
+        if not matched_role:
             audit.emit(
                 action="document.upload",
                 resource=f"document.upload:{role}",
@@ -115,6 +118,7 @@ async def upload_docs(
                 query_mode="document",
             )
             raise HTTPException(status_code=400, detail="Invalid role specified.")
+        role = matched_role[0]
 
         # extract the file details
         filename = file.filename

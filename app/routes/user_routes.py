@@ -251,9 +251,18 @@ def create_role(
     #     conn.close()
 
 # Logout handler
-@router.get("/logout")
-def logout(user = Depends(authenticate)):
+@router.post("/logout")
+def logout(audit: AuditContext = Depends(get_audit_context)):
+
+    # used only for audit logging since HTTP Basic Authentication is used
+    audit.emit(
+        action="auth.logout",
+        resource="authentication",
+        authorization_decision="allowed",
+        result="success",
+        outcome_status="logged_out",
+    )
+
     return {
-        "message": f"Welcome {user['username']}!",
-        "role": user["role"]
+        "message": "user logged out successfully"
     }
