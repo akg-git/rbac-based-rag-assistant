@@ -103,10 +103,10 @@ if st.session_state.logged_in and st.session_state.page == "main":
     with st.sidebar:
         st.image(PRIMARY_LOGO_PATH, width=80)
         st.markdown(
-            """
+            f"""
             <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 1rem;">
                 <div>
-                    <h2 style="margin: 0; font-size: 1.75rem; font-weight: 700;">RAG Assistant</h3>
+                    <h1 style="margin: 0; font-size: 1.75rem; font-weight: 700;">👤 {username}</h1>
                 </div>
             </div>
             """,
@@ -115,7 +115,6 @@ if st.session_state.logged_in and st.session_state.page == "main":
 
         # User Profile Card
         with st.container(border=True):
-            st.markdown(f"**👤 User:** `{username}`")
             st.markdown(f"**Access Level:** {get_role_badge_html(role)}", unsafe_allow_html=True)
             
             if role_lower == "c-level":
@@ -220,7 +219,7 @@ if st.session_state.logged_in and st.session_state.page == "main":
     # ------------------------------------------------
     st.title("DocuFi - Natural Language to Enterprise Insights")
     st.markdown(
-        f"Conversational analytics with **Context Memory** and **Role-Based Access Control ({role})**."
+        f"Conversational analytics with *Context Memory* and *Role-Based Access Control ({role})*."
     )
 
     # Dynamic Tabs based on Role

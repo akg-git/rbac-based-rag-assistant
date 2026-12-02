@@ -51,7 +51,7 @@ flowchart TD
 ## 2.2 Tech Stack Table
 
 | Layer | Choice | One-Line Reason |
-|---|---|---|---|
+|---|---|---|
 | Language | Python `>=3.10` | Shared language for API, data processing, LLM orchestration, and evaluation |
 | API Framework | FastAPI `0.135.3` | Typed request handling and async-friendly REST endpoints |
 | Frontend UI | Streamlit `1.56.0` | Rapid internal data-assistant interface with role-specific views |

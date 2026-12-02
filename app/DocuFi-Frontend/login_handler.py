@@ -10,6 +10,9 @@ from roles import fetch_roles
 
 API_URL = "http://localhost:8000"
 
+# Build the absolute path to the image
+PRIMARY_LOGO_PATH = "app/assets/images/docufi_primary_1024.png"
+
 def login_page():
     """
     Renders an enterprise-grade centered login screen for RAG Assistant.
@@ -18,14 +21,18 @@ def login_page():
     _, col_center, _ = st.columns([1, 1.8, 1])
 
     with col_center:
+        
+        with st.container(horizontal_alignment="center"):
+            st.image(PRIMARY_LOGO_PATH, width=120)
+
         st.markdown(
             """
-            <div style="text-align: center; padding: 2rem 1rem 1rem 1rem;">
-                <div style="font-size: 3rem; margin-bottom: 0.5rem;">🤖</div>
-                <h2 style="margin: 0; font-weight: 700; letter-spacing: -0.5px;">RAG Assistant</h2>
-                <p style="color: #94a3b8; font-size: 0.95rem; margin-top: 0.4rem;">
-                    Enterprise RBAC-Governed Intelligence & Document Analytics
-                </p>
+            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 1rem;">
+                <div>
+                    <h1 style="margin: 0; font-size: 1.75rem; font-weight: 700; width: max-content;">
+                        DocuFi - Natural Language to Enterprise Insights
+                    </h1>
+                </div>
             </div>
             """,
             unsafe_allow_html=True
