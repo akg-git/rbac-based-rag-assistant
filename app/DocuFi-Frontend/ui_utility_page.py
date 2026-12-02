@@ -1,7 +1,8 @@
 import requests
 from requests.auth import HTTPBasicAuth
+import streamlit as st
 
-API_URL = "http://localhost:8000"
+API_URL = st.secrets.get("BACKEND_URL", "http://localhost:8000")
 
 def verify_user_with_role(username: str, role: str, auth):
     """
@@ -18,7 +19,7 @@ def verify_user_with_role(username: str, role: str, auth):
         verify_res = requests.get(
             f"{API_URL}/user-info/{username}",
             auth=HTTPBasicAuth(*auth),
-            timeout=8
+            timeout=90      # timeout in seconds (threshold mentioned is higher than cold start of application)
         )
         
         if verify_res.ok:

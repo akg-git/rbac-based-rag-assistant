@@ -54,7 +54,6 @@ lead_engr: lengr
 ```yaml
 user1: user123
 user2: user456
-user3: user345
 ```
 
 #### 🧑‍💼 HR (Human Resources)
@@ -62,7 +61,6 @@ user3: user345
 ```yaml
 hr1: hr111
 hr2: hr222
-hr3: hr333
 ```
 
 #### ⚙️ Engineer

@@ -3,13 +3,13 @@ from fastapi import FastAPI, Request
 import logging
 
 from app.utils.audit_context import initialize_request_audit_context
+from fastapi.middleware.cors import CORSMiddleware
 
 # Configure logging for production
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
 )
-
 
 # import DB connections from central module (initialises on import)
 from app.schemas.duckdb import (
@@ -31,6 +31,17 @@ app = FastAPI()
 
 load_dotenv()
 
+# ---- CORS configuration -------------------------------------------------
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:8501",        # local Streamlit testing
+    ],
+    allow_origin_regex=r"https://.*\.streamlit\.app",  # any Streamlit Community Cloud app
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 @app.middleware("http")
 async def add_request_context(request: Request, call_next):

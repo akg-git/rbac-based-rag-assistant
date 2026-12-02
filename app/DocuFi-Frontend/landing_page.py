@@ -23,7 +23,7 @@ from login_handler import login_page
 from roles import fetch_roles
 from ui_utility_page import verify_user_with_role
 
-API_URL = "http://localhost:8000"
+API_URL = st.secrets.get("BACKEND_URL", "http://localhost:8000")
 
 # Apply custom enterprise CSS styling
 apply_custom_theme()
@@ -186,12 +186,8 @@ if st.session_state.logged_in and st.session_state.page == "main":
                 st.rerun()
 
         st.divider()
-        # System Health Status & Logout
-        st.markdown(
-            '<div style="font-size: 0.78rem; color: #10b981; margin-bottom: 0.75rem;">● Server Connected (localhost:8000)</div>',
-            unsafe_allow_html=True
-        )
 
+        # Logout Button
         if st.button("🚪 Sign Out", key="logout_btn", use_container_width=True):
             
             try:
@@ -400,7 +396,7 @@ if st.session_state.logged_in and st.session_state.page == "main":
                     except requests.exceptions.Timeout:
                         st.error("⏳ Request timed out. The backend server took too long to respond.")
                     except requests.exceptions.ConnectionError:
-                        st.error("❌ Connection failed. Ensure the FastAPI backend is running on http://localhost:8000")
+                        st.error("❌ Connection failed. Ensure the FastAPI backend is running.")
                     except Exception as e:
                         st.error(f"❌ An unexpected error occurred: {str(e)}")
 

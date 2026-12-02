@@ -5,7 +5,7 @@ from argon2.exceptions import VerifyMismatchError, InvalidHashError
 
 # SQLite setup
 # SQLITE_DB_PATH = Path("app\\schemas\\roles_docs.db")
-SQLITE_DB_PATH = Path("app") / "schemas" / "roles_docs.db"
+SQLITE_DB_PATH = Path("static") / "data" / "roles_docs.db"
 sqlite_conn = sqlite3.connect(str(SQLITE_DB_PATH), check_same_thread=False, timeout=10.0)
 
 def init_sqlite(conn: sqlite3.Connection = sqlite_conn) -> None:
