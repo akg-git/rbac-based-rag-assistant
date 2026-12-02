@@ -46,7 +46,7 @@ def get_embeddings() -> HuggingFaceEmbeddings:
 def get_vectorstore() -> Chroma:
     """Connect to ChromaDB lazily on first access."""
     return Chroma(
-        persist_directory="chroma_db",
+        persist_directory="static/data/chroma_db",
         embedding_function=get_embeddings()
     )
 

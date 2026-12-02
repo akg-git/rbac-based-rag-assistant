@@ -8,7 +8,7 @@ from requests.exceptions import ConnectionError, Timeout, RequestException
 import streamlit as st
 from roles import fetch_roles
 
-API_URL = "http://localhost:8000"
+API_URL = st.secrets.get("BACKEND_URL", "http://localhost:8000")
 
 # Build the absolute path to the image
 PRIMARY_LOGO_PATH = "app/assets/images/docufi_primary_1024.png"
@@ -110,8 +110,7 @@ def login_page():
 
                 except (ConnectionError, Timeout):
                     st.session_state.login_error = (
-                        "❌ Cannot connect to backend server. "
-                        "Please verify FastAPI is running at http://localhost:8000"
+                        "❌ Cannot connect to backend server. ❌ Connection failed. Ensure the FastAPI backend is running."
                     )
                     st.rerun()
 
