@@ -1,7 +1,6 @@
 <div align="center">
 
-<!-- LOGO PLACEHOLDER: Place your logo at ./assets/logo.png -->
-<img src="./assets/logo.png" alt="DocuFi Logo" width="75" height="75" onerror="this.style.display='none'" />
+<img src="app/assets/images/docufi_primary_256.png" alt="DocuFi Logo" width="75" height="75" onerror="this.style.display='none'" />
 
 # DocuFi - Natural Language to Enterprise Insights
 
@@ -12,7 +11,12 @@
 [![Streamlit](https://img.shields.io/badge/Streamlit-1.56.0-FF4B4B?style=flat&logo=streamlit&logoColor=white)](https://streamlit.io/)
 [![DuckDB](https://img.shields.io/badge/DuckDB-1.5.2-FFF000?style=flat&logo=duckdb&logoColor=black)](https://duckdb.org/)
 [![ChromaDB](https://img.shields.io/badge/ChromaDB-1.5.7-FF6F00?style=flat)](https://www.trychroma.com/)
-[![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![OpenAI](https://img.shields.io/badge/OpenAI-2.31.0-412991?style=flat&logo=openai&logoColor=white)](https://platform.openai.com/)
+[![Cohere](https://img.shields.io/badge/Cohere-5.21.1-FF6B35?style=flat&logo=cohere&logoColor=white)](https://cohere.com/)
+[![HuggingFace](https://img.shields.io/badge/HuggingFace_Hub-1.10.1-FFD21E?style=flat&logo=huggingface&logoColor=black)](https://huggingface.co/)
+[![LangChain](https://img.shields.io/badge/LangChain-1.2.15-1C3C3C?style=flat&logo=langchain&logoColor=white)](https://www.langchain.com/)
+[![LangGraph](https://img.shields.io/badge/LangGraph-1.1.6-4A5568?style=flat&logo=langchain&logoColor=white)](https://langchain-ai.github.io/langgraph/)
+[![LangSmith](https://img.shields.io/badge/LangSmith-0.7.30-0F172A?style=flat&logo=langchain&logoColor=white)](https://smith.langchain.com/)
 
 </div>
 
@@ -20,9 +24,9 @@
 
 ## Overview
 
-**DocuFi** is an enterprise-grade conversational AI assistant designed to extract verifiable insights from internal documents and structured departmental records. It combines **ChromaDB vector retrieval** for unstructured documentation (policies, reports, handbooks) with **DuckDB Text-to-SQL analytics** for structured datasets (employee directories, financial figures).
+**DocuFi** is an enterprise-grade conversational AI assistant designed to extract verifiable insights from internal documents and structured departmental records. It combines *ChromaDB vector retrieval* for unstructured documentation (policies, reports, handbooks) with *DuckDB Text-to-SQL analytics* for structured datasets (employee directories, financial figures).
 
-Unlike generic chatbot implementations, DocuFi enforces **Role-Based Access Control (RBAC)** at the database and query-planning layers, guaranteeing that users only retrieve information within their departmental authorization boundaries. Every response includes full data provenance through collapsible SQL queries and document citations.
+Unlike generic chatbot implementations, DocuFi enforces *Role-Based Access Control (RBAC)* at the database and query-planning layers, guaranteeing that users only retrieve information within their departmental authorization boundaries. Every response includes full data provenance through collapsible SQL queries and document citations.
 
 ---
 
@@ -88,22 +92,32 @@ memp2: memp@2
 
 ## Screenshots
 
-All application visual assets are organized in `./docs/images/`. Tag your snapshots using the standardized references below:
-
-| Screen | Preview / Tag Reference | Description |
-|---|---|---|
-| **`S-01` Authentication** | `![Sign In Screen](./docs/images/image1.png)` | Secure login screen with HTTP Basic authentication and Argon2 verification. |
-| **`S-02` Conversational Chat** | `![Conversational Chatbot](./docs/images/image2.png)` | Role-tailored chatbot interface displaying mode chips, SQL expanders, and source citations. |
-| **`S-03` Document Ingestion** | `![Document Ingestion](./docs/images/image3.png)` | C-Level multipart upload workflow for `.csv`, `.md`, and `.txt` files with target role tagging. |
-| **`S-04` RBAC Administration** | `![RBAC Administration](./docs/images/image4.png)` | User provisioning, credential assignment, role creation, and account deletion dashboard. |
-
-```markdown
-<!-- Embed directly into your reports using: -->
-![Authentication View](./docs/images/image1.png)
-![Chatbot Workspace](./docs/images/image2.png)
-![Document Upload](./docs/images/image3.png)
-![RBAC Management](./docs/images/image4.png)
-```
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <strong><code>S-01</code> Authentication</strong><br />
+      <sub>Secure login screen with HTTP Basic authentication and Argon2 verification.</sub><br /><br />
+      <img src="./docs/images/login_page.png" alt="S-01 Authentication" width="100%" />
+    </td>
+    <td width="50%" valign="top">
+      <strong><code>S-02</code> Conversational Chat</strong><br />
+      <sub>Role-tailored chatbot interface displaying mode chips, SQL expanders, and source citations.</sub><br /><br />
+      <img src="./docs/images/chat_tab.png" alt="S-02 Conversational Chat" width="100%" />
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <strong><code>S-03</code> Document Ingestion</strong><br />
+      <sub>C-Level multipart upload workflow for <code>.csv</code>, <code>.md</code>, and <code>.txt</code> files with target role tagging.</sub><br /><br />
+      <img src="./docs/images/document_upload.png" alt="S-03 Document Ingestion" width="100%" />
+    </td>
+    <td width="50%" valign="top">
+      <strong><code>S-04</code> RBAC Administration</strong><br />
+      <sub>User provisioning, credential assignment, role creation, and account deletion dashboard.</sub><br /><br />
+      <img src="./docs/images/rbac_administartion_tab.png" alt="S-04 RBAC Administration" width="100%" />
+    </td>
+  </tr>
+</table>
 
 ---
 
