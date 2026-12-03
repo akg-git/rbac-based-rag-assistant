@@ -1,7 +1,6 @@
 import sqlite3
 from pathlib import Path
 from app.authentication.hashing import hash_password, verify_password
-from argon2.exceptions import VerifyMismatchError, InvalidHashError
 
 # SQLite setup
 # SQLITE_DB_PATH = Path("app\\schemas\\roles_docs.db")

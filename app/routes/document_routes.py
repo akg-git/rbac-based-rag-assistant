@@ -5,7 +5,6 @@ from fastapi.responses import JSONResponse
 import pandas as pd
 import logging
 import asyncio
-import os
 from concurrent.futures import ThreadPoolExecutor
 
 from app.schemas.duckdb import get_duckdb_conn
