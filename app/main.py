@@ -69,3 +69,11 @@ async def shutdown_event():
     get_sqlite_conn().close()
     close_duckdb()
     print("✅ SQLite connection closed")
+
+# Backend Health Check
+@app.get("/health")
+async def health():
+    return {
+        "status": "ok",
+        "service": "rbac-rag-assistant"
+    }
