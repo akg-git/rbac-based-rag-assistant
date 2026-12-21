@@ -148,11 +148,14 @@ rbac-based-rag-assistant/
 
 ## 2.8 AI Integration
 - **Providers & Models:** Groq Cloud API running `openai/gpt-oss-120b` (primary) and `llama3-70b-8192` (fallback).
-- **Prompts:**
-  - Intent classification: Few-shot prompt classifying into `SQL` vs `RAG`.
-  - Text-to-SQL: Role-scoped DuckDB DDL schema injection with strict single `SELECT` constraints.
-  - Contextual reformulating: Conversational history prompt.
-  - RAG prompt: System prompt constraining answer synthesis to provided source chunks.
+- **RAG Components:**
+  - **Document Loader:** Custom loader (`pandas.read_csv` for `.csv` rows; UTF-8 file read for `.md`/`.txt`) converting files into `Document` objects (`langchain_core.documents.Document`) with `role` and `source` metadata.
+  - **Text Splitter & Embeddings:** Chunks documents via `RecursiveCharacterTextSplitter` (`chunk_size=1000`, `chunk_overlap=200`) and encodes 384-dim vectors via `HuggingFaceEmbeddings` (`all-MiniLM-L6-v2`).
+  - **Vector Store:** Persists and indexes embeddings locally in `Chroma` (`static/data/chroma_db`).
+  - **Retriever:** Role-scoped `Chroma.as_retriever` (`k=10`) with metadata filtering (unfiltered for `c-level`, `general`-only for `general`, and `{"role": {"$in": [role, "general"]}}` for departments).
+  - **Reranker:** Conditionally wraps the base retriever in `ContextualCompressionRetriever` with `CohereRerank` (`rerank-english-v3.0`, `top_n=4`) when `COHERE_API_KEY` is set.
+  - **Chains:** Builds the end-to-end RAG execution pipeline using `create_retrieval_chain`, `create_stuff_documents_chain`, and `ChatGroq`.
+- **Prompts (`ChatPromptTemplate`):** Summarizes few-shot intent classification (`SQL` vs `RAG`), role-scoped DuckDB Text-to-SQL (`SELECT`-only), conversational history reformulation, and grounded RAG answer synthesis.
 - **Streaming:** synchronous request-response execution.
 - **Retries & Backoff:** Up to 3 self-correction iterations on SQL errors with exponential backoff; tenacity-style exponential retry on RAG chain.
 - **Prompt Injection Defense:** AST validation via `sqlparse` rejects multiple statements, CTEs, mutations, and table functions.
