@@ -24,6 +24,8 @@ from roles import fetch_roles
 from ui_utility_page import verify_user_with_role
 
 API_URL = st.secrets.get("BACKEND_URL", "http://localhost:8000")
+MAX_UPLOAD_SIZE_KB = 200
+MAX_UPLOAD_SIZE_BYTES = MAX_UPLOAD_SIZE_KB * 1024
 
 # Apply custom enterprise CSS styling
 apply_custom_theme()
@@ -427,7 +429,7 @@ if st.session_state.logged_in and st.session_state.page == "main":
             with st.container(border=True):
                 avail_roles = st.session_state.roles or fetch_roles(API_URL, st.session_state.auth) or ["C-Level", "Finance", "HR", "Sales", "General"]
                 
-                col_u1, col_u2 = st.columns([1, 2])
+                col_u1, col_u2, col_u3 = st.columns([3, 3, 1.5], vertical_alignment="bottom")
                 with col_u1:
                     target_role = st.selectbox(
                         "Target Role for Access Control",
@@ -437,14 +439,36 @@ if st.session_state.logged_in and st.session_state.page == "main":
                     )
                 with col_u2:
                     doc_file = st.file_uploader(
-                        "Select Document (.csv, .md, .txt)",
+                        f"Select Document (.csv, .md, .txt — Max {MAX_UPLOAD_SIZE_KB} KB)",
                         type=["csv", "md", "txt"],
-                        key=f"upload_file_widget_{st.session_state.upload_v}"
+                        key=f"upload_file_widget_{st.session_state.upload_v}",
+                        help=f"Maximum allowed file size is {MAX_UPLOAD_SIZE_KB} KB.",
+                        max_upload_size=1   # Streamlit allows to set integer [actual max size set to MAX_UPLOAD_SIZE_KB]
                     )
 
-                if st.button("🚀 Ingest & Embed Document", key="btn_upload_doc"):
-                    if not doc_file:
+                oversized_file = doc_file is not None and doc_file.size > MAX_UPLOAD_SIZE_BYTES
+                with col_u3:
+                    ingest_clicked = st.button(
+                        "Ingest Document",
+                        key="btn_upload_doc",
+                        disabled=oversized_file,
+                        use_container_width=False,
+                    )
+
+                if doc_file is not None and doc_file.size > MAX_UPLOAD_SIZE_BYTES:
+                    st.warning(
+                        f"⚠️ **{doc_file.name}** is {doc_file.size / 1024:.1f} KB, which exceeds the "
+                        f"{MAX_UPLOAD_SIZE_KB} KB maximum limit. Please upload a smaller file."
+                    )
+
+                if ingest_clicked:
+                    if doc_file is None:
                         st.warning("⚠️ Please select a file before uploading.")
+                    elif doc_file.size > MAX_UPLOAD_SIZE_BYTES:
+                        st.warning(
+                            f"⚠️ **{doc_file.name}** is {doc_file.size / 1024:.1f} KB, which exceeds the "
+                            f"{MAX_UPLOAD_SIZE_KB} KB maximum limit. Please upload a smaller file."
+                        )
                     else:
                         with st.spinner(f"Ingesting '{doc_file.name}' for role '{target_role}'..."):
                             try:
@@ -453,7 +477,7 @@ if st.session_state.logged_in and st.session_state.page == "main":
                                     files={"file": (doc_file.name, doc_file.getvalue())},
                                     data={"role": target_role},
                                     auth=HTTPBasicAuth(*st.session_state.auth),
-                                    timeout=60
+                                    timeout=180
                                 )
 
                                 if res.ok:
