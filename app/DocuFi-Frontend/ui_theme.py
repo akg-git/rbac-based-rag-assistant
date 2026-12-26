@@ -37,13 +37,17 @@ def apply_custom_theme():
 
     /* Role Pill Badges */
     .role-badge {
-        display: inline-block;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
         padding: 3px 12px;
         border-radius: 20px;
-        font-size: 0.78rem;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        font-size: 0.76rem;
         font-weight: 600;
         text-transform: uppercase;
         letter-spacing: 0.5px;
+        white-space: nowrap;
     }
     .role-c-level {
         background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
@@ -53,17 +57,26 @@ def apply_custom_theme():
     .role-finance {
         background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
         color: #ffffff !important;
+        box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
     }
     .role-hr {
         background: linear-gradient(135deg, #10b981 0%, #059669 100%);
         color: #ffffff !important;
+        box-shadow: 0 2px 8px rgba(16, 185, 129, 0.25);
     }
-    .role-sales {
-        background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    .role-engineer {
+        background: linear-gradient(135deg, #06b6d4 0%, #0f766e 100%);
         color: #ffffff !important;
+        box-shadow: 0 2px 8px rgba(6, 182, 212, 0.25);
+    }
+    .role-marketing {
+        background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
+        color: #ffffff !important;
+        box-shadow: 0 2px 8px rgba(236, 72, 153, 0.25);
     }
     .role-general {
-        background: #334155;
+        background: linear-gradient(135deg, #475569 0%, #334155 100%);
+        border: 1px solid rgba(148, 163, 184, 0.35);
         color: #e2e8f0 !important;
     }
 
@@ -179,22 +192,27 @@ def apply_custom_theme():
     }
     </style>
     """
-    st.markdown(custom_css, unsafe_allow_html=True)
+    st.html(custom_css)
 
 
 def get_role_badge_html(role: str) -> str:
-    """Returns styled HTML badge for user role."""
+    """Returns styled HTML badge with distinct color gradient and icon per role."""
     r_lower = role.lower() if role else "general"
+    role_styles = (
+        ("c-level", "role-c-level", "👑"),
+        ("fin", "role-finance", "📊"),
+        ("hr", "role-hr", "🧑‍💼"),
+        ("eng", "role-engineer", "⚙️"),
+        ("market", "role-marketing", "📢"),
+    )
     css_class = "role-general"
-    if "c-level" in r_lower:
-        css_class = "role-c-level"
-    elif "fin" in r_lower:
-        css_class = "role-finance"
-    elif "hr" in r_lower:
-        css_class = "role-hr"
-    elif "sales" in r_lower:
-        css_class = "role-sales"
-    return f'<span class="role-badge {css_class}">🛡️ {role}</span>'
+    icon = "👥"
+    for keyword, style_cls, role_icon in role_styles:
+        if keyword in r_lower:
+            css_class = style_cls
+            icon = role_icon
+            break
+    return f'<span class="role-badge {css_class}">{icon} {role}</span>'
 
 
 def get_mode_chip_html(mode: str) -> str:

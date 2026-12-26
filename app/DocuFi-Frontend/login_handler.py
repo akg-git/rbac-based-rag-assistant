@@ -7,11 +7,35 @@ from requests.auth import HTTPBasicAuth
 from requests.exceptions import ConnectionError, Timeout, RequestException
 import streamlit as st
 from roles import fetch_roles
+from ui_theme import get_role_badge_html
 
 API_URL = st.secrets.get("BACKEND_URL", "http://localhost:8000")
 
 # Build the absolute path to the image
 PRIMARY_LOGO_PATH = "app/assets/images/docufi_primary_1024.png"
+
+
+def _get_demo_credentials() -> dict[str, tuple[str, str]]:
+    """Load demo credentials from Streamlit secrets when DEMO_MODE is enabled."""
+    try:
+        if not st.secrets.get("DEMO_MODE", False):
+            return {}
+        raw_creds = st.secrets.get("DEMO_CREDENTIALS", {})
+        parsed: dict[str, tuple[str, str]] = {}
+        for role_label, pair in raw_creds.items():
+            if isinstance(pair, (list, tuple)) and len(pair) == 2:
+                parsed[str(role_label)] = (str(pair[0]), str(pair[1]))
+        return parsed
+    except Exception:
+        return {}
+
+
+def _fill_demo_credentials(username: str, password: str) -> None:
+    """Populate login form fields with selected demo credentials."""
+    st.session_state["user_name"] = username
+    st.session_state["pass_word"] = password
+    st.session_state["login_error"] = None
+    st.session_state["demo_accounts_popover"] = False
 
 def login_page():
     """
@@ -40,7 +64,7 @@ def login_page():
 
         with st.container(border=True):
             st.markdown("#### Sign In to Your Account")
-            st.caption("Enter your credentials to access role-specific data & documents.")
+            st.caption("Managed by your Organization Admin (C-Level). Self-registration is disabled.")
 
             # Display persistent error message if it exists
             if "login_error" in st.session_state and st.session_state.login_error:
@@ -121,6 +145,31 @@ def login_page():
                 except Exception as e:
                     st.session_state.login_error = f"❌ An unexpected error occurred: {str(e)}"
                     st.rerun()
+
+            demo_creds = _get_demo_credentials()
+            if demo_creds:
+                with st.popover(
+                    "🔑 Demo Sandbox Accounts",
+                    key="demo_accounts_popover",
+                    on_change="rerun",
+                    width="stretch",
+                ):
+                    st.caption("Select an admin-provisioned demo credentials and test RBAC boundaries 😊")
+                    for role_label, (demo_user, demo_pass) in demo_creds.items():
+                        col_info, col_btn = st.columns([3.5, 1])
+                        with col_info:
+                            st.markdown(
+                                f'{get_role_badge_html(role_label)} &nbsp; `{demo_user}` / `{demo_pass}`',
+                                unsafe_allow_html=True,
+                            )
+                        with col_btn:
+                            st.button(
+                                "Use",
+                                key=f"demo_fill_{role_label}",
+                                use_container_width=True,
+                                on_click=_fill_demo_credentials,
+                                args=(demo_user, demo_pass),
+                            )
 
         # Security & RBAC informational footer
         st.markdown(

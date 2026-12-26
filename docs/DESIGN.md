@@ -16,11 +16,12 @@ Principles evidenced:
 
 | Token Name | Value / HEX | Purpose |
 |---|---|---|
-| C-Level Role Gradient | `linear-gradient(135deg, #6366f1 0%, #a855f7 100%)` | Executive administrative role badge |
-| Finance Role Gradient | `linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%)` | Financial departmental badge |
-| HR Role Gradient | `linear-gradient(135deg, #10b981 0%, #059669 100%)` | Human Resources badge |
-| Sales Role Gradient | `linear-gradient(135deg, #f59e0b 0%, #d97706 100%)` | Sales departmental badge |
-| General Role Solid | `#334155` (text `#e2e8f0`) | Base organization-wide badge |
+| C-Level Role Gradient | `linear-gradient(135deg, #6366f1 0%, #a855f7 100%)` | Executive administrative role badge (`👑`) |
+| Finance Role Gradient | `linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%)` | Financial departmental badge (`📊`) |
+| HR Role Gradient | `linear-gradient(135deg, #10b981 0%, #059669 100%)` | Human Resources badge (`🧑‍💼`) |
+| Engineer Role Gradient | `linear-gradient(135deg, #06b6d4 0%, #0f766e 100%)` | Engineering departmental badge (`⚙️`) |
+| Marketing Role Gradient | `linear-gradient(135deg, #ec4899 0%, #db2777 100%)` | Marketing departmental badge (`📢`) |
+| General Role Solid/Gradient | `linear-gradient(135deg, #475569 0%, #334155 100%)` (text `#e2e8f0`) | Base organization-wide badge (`👥`) |
 | Mode SQL Chip | bg `rgba(59, 130, 246, 0.15)`, text `#60a5fa`, border `#3b82f64d` | Analytical query execution chip |
 | Mode RAG Chip | bg `rgba(16, 185, 129, 0.15)`, text `#34d399`, border `#10b9814d` | Semantic retrieval execution chip |
 | Mode Fallback Chip | bg `rgba(245, 158, 11, 0.15)`, text `#fbbf24`, border `#f59e0b4d` | Fallback query execution chip |
@@ -65,7 +66,7 @@ Principles evidenced:
 
 | Component | Variants / States | Wired Action |
 |---|---|---|
-| Role Badge | C-Level, Finance, HR, Sales, General | Profile display |
+| Role Badge | C-Level, Finance, HR, Engineer, Marketing, General | Profile display |
 | Mode Chip | SQL, RAG, Fallback | Visual query classification tag |
 | Context Memory Tag | Active (dashed grey outline), Hidden | Displays reformulated query context |
 | Chat Message Box | User (`avatar="👤"`), Assistant (`avatar="🤖"`) | Renders message history & metadata |
