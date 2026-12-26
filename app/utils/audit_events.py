@@ -87,6 +87,7 @@ def create_audit_event(
         "unauthorized",
         "failed",
         "policy_breach",
+        "logged_out",
     }:
         raise ValueError(f"Unsupported outcome_status: {outcome_status}")
 
