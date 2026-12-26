@@ -139,6 +139,36 @@ def apply_custom_theme():
         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
     }
 
+    /* Compact 1-line upload controls: equal height (2.5rem) & hide Streamlit's MB hint */
+    [data-testid="stSelectbox"] [data-baseweb="select"] > div {
+        min-height: 2.5rem !important;
+        height: 2.5rem !important;
+    }
+    [data-testid="stFileUploaderDropzone"] {
+        padding: 0.25rem 0.65rem !important;
+        min-height: 2.5rem !important;
+        height: 2.5rem !important;
+        display: flex !important;
+        align-items: center !important;
+    }
+    [data-testid="stFileUploaderDropzoneInstructions"] {
+        display: none !important;
+    }
+    .st-key-btn_upload_doc button {
+        height: 2.5rem !important;
+        min-height: 2.5rem !important;
+        width: auto !important;
+        padding: 0 1rem !important;
+        white-space: nowrap !important;
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+        color: #ffffff !important;
+        border: none !important;
+    }
+    .st-key-btn_upload_doc button:disabled {
+        opacity: 0.5 !important;
+        cursor: not-allowed !important;
+    }
+
     /* Hero welcome banner */
     .hero-banner {
         background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(14, 165, 233, 0.05) 100%);

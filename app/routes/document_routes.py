@@ -18,6 +18,8 @@ logger = logging.getLogger(__name__)
 router = APIRouter()
 
 UPLOAD_DIR = "static/uploads/"
+MAX_UPLOAD_SIZE_KB = 200
+MAX_UPLOAD_SIZE_BYTES = MAX_UPLOAD_SIZE_KB * 1024
 
 
 def check_c_level_access(
@@ -133,6 +135,42 @@ async def upload_docs(
             raise HTTPException(status_code=400, detail="Filename is required.")
         extension = filename.strip().split(".")[-1].lower()
 
+        if file.size is not None and file.size > MAX_UPLOAD_SIZE_BYTES:
+            audit.emit(
+                action="document.upload",
+                resource=f"document.upload:{filename}",
+                authorization_decision="denied",
+                result="failure",
+                outcome_status="failed",
+                query_mode="document",
+            )
+            raise HTTPException(
+                status_code=413,
+                detail=(
+                    f"File '{filename}' is too large - ({file.size / 1024:.1f} KB). "
+                    f"Maximum allowed size is {MAX_UPLOAD_SIZE_KB} KB. Please upload a smaller file."
+                ),
+            )
+
+        # Read at most MAX_UPLOAD_SIZE_BYTES + 1 to enforce limit without buffering huge files
+        data = await file.read(MAX_UPLOAD_SIZE_BYTES + 1)
+        if len(data) > MAX_UPLOAD_SIZE_BYTES:
+            audit.emit(
+                action="document.upload",
+                resource=f"document.upload:{filename}",
+                authorization_decision="denied",
+                result="failure",
+                outcome_status="failed",
+                query_mode="document",
+            )
+            raise HTTPException(
+                status_code=413,
+                detail=(
+                    f"File '{filename}' exceeds the maximum allowed size of {MAX_UPLOAD_SIZE_KB} KB. "
+                    "Please upload a smaller file."
+                ),
+            )
+
         # save the file to the appropriate directory based on the role
         role_dir = os.path.join(UPLOAD_DIR, role)
         os.makedirs(role_dir, exist_ok=True)
@@ -140,9 +178,6 @@ async def upload_docs(
         # Use ABSOLUTE path to avoid working directory issues
         filepath = os.path.abspath(os.path.join(role_dir, filename))
         logger.info(f"[UPLOAD] Absolute filepath: {filepath}")
-
-        # read the file content and save it to the specified path for future indexing
-        data = await file.read()
 
         with open(filepath, "wb") as f:
             f.write(data)

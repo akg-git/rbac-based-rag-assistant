@@ -1,5 +1,5 @@
 # Task Tracker and Implementation Plan: DocuFi
-Verified against commit c88ef6b on 2026-11-26
+Verified against commit 86e3655 on 2026-12-26
 
 ## 5.1 Build Strategy
 Development follows a modular vertical-slice architecture where each tier (Authentication, Data Storage, AI Orchestration, Evaluation, and Presentation) delivers verified capability before integration.
@@ -76,3 +76,4 @@ A task is marked Done when:
 ## 5.7 Session Log
 - **2026-11-23:** Documentation pack generated across `AGENTS.md`, `README.md`, `PRD.md`, `DESIGN.md`, `TRD.md`, `AFD.md`, `RULES.md`, `TASKS.md`, and `MEMORY.md`. Verified against commit `c88ef6b`.
 - **2026-11-26:** Resolved `T-006` bug in `app/routes/document_routes.py:82-120`; decoupled caller `audit.role` from target `Form(...)` role parameter and added case-insensitive role normalization against SQLite catalog.
+- **2026-12-26:** Enforced 200 KB (`MAX_UPLOAD_SIZE_BYTES = 200 * 1024`) upload limit on both `app/DocuFi-Frontend/landing_page.py` (pre-upload warning + disabled submit) and `app/routes/document_routes.py` (HTTP 413 with bounded read), with unit tests in `app/routes/tests/test_document_routes.py`.
