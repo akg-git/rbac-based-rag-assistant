@@ -98,6 +98,8 @@ venv/
 ENV/
 env.bak/
 venv.bak/
+.streamlit/secrets.toml
+.streamlit/
 
 # Spyder project settings
 .spyderproject
@@ -127,3 +129,16 @@ dmypy.json
 #  refer to https://docs.cursor.com/context/ignore-files
 .cursorignore
 .cursorindexingignore
+
+
+#folders
+app/rag_evaluator/reports/summaries/
+app/rag_evaluator/reports/raw_results/
+app/rag_evaluator/reports/evaluation_logs/archives/
+
+# Production runtime data
+static/data/chroma_db/
+static/data/*.db
+static/data/*.duckdb
+static/uploads/
+app/rag_evaluator/audit_monitoring/logs/*.jsonl
