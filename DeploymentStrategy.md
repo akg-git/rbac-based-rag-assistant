@@ -85,7 +85,50 @@ curl -I http://ashishku.ddns.net/
 | Nginx `502` when proxying to FastAPI | Enabled `sudo setsebool -P httpd_can_network_connect on`. |
 
 
-## 4. Operations and backups
+## 4. Regular Release Update Process
+
+Run in OCI SSH terminal as user `opc`.
+```bash
+# 1. Navigate to the repository
+cd /home/opc/DocuFi
+# 2. Check local changes
+# Ensures no unexpected changes could conflict with the update. Do not discard production data.
+git status --short
+
+# 3. Fetch and Review the latest code
+git fetch origin main
+
+git diff --stat HEAD..origin/main
+git diff --name-status HEAD..origin/main
+
+# 4. Apply the update
+git pull --ff-only origin main
+
+# This updates the existing repository without creating a merge commit.
+# Never use git reset --hard or git clean -fd to resolve production conflicts.
+
+# 5. Restart FastAPI
+sudo systemctl restart docufi
+
+# 6. Restart Streamlit (if UI changes)
+sudo systemctl restart docufi-streamlit
+
+# 7. Verify
+
+# Verify Application Status
+sudo systemctl status docufi docufi-streamlit nginx
+curl -I https://ashishku.ddns.net/ (or)
+curl -i https://ashishku.ddns.net/api/health
+
+# Verify the deployed Git commit
+# The commit should match the latest intended main commit.
+git log -1 --oneline
+git status --short
+
+```
+
+
+## 5. Operations and backups
 
 ```bash
 systemctl is-enabled docufi docufi-streamlit nginx
@@ -105,7 +148,7 @@ sudo nginx -t
 - Validate backup archives and service recovery after runs. `Off-VM backup copy and restore test remain recommended.`
 - Code updates: merge to `main` first; on OCI inspect `git status --short`, then fetch/review/pull deliberately. Do not reclone, overwrite production secrets/data, or restart services unnecessarily.
 
-## 5. Deployment checklist
+## 6. Deployment checklist
 
 - [x] OCI network/firewall: SSH, HTTP, HTTPS only; backend/frontend ports private
 - [x] FastAPI, Streamlit and Nginx deployed under enabled systemd services
